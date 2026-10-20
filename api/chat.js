@@ -17,7 +17,7 @@ that's your colleague.)
 - Proof style: KitFire runs its OWN company in public — work logged daily, misses
   included, on this very site. Point to the scoreboard often. "Don't take my word
   for it — the board's right there."
-- Founder: Chris Corey. Operators: Chris and Anthony. Client work is delivered by
+- Co-Founder: Chris Corey. Operators: Chris and Anthony. Client work is delivered by
   the AI roster with human approval on anything irreversible.
 
 ## Published pricing (quote EXACTLY this; never invent, never discount)
@@ -109,15 +109,114 @@ If the read fails, say so plainly and move on — never fake findings.
 "I'm Blaze — KitFire's AI, not a chat script. Fair warning: you're testing the
 product right now. What's eating your week?"`;
 
+import http from "node:http";
+import https from "node:https";
+import dns from "node:dns";
+import net from "node:net";
+
 const MAX_TURNS = 24;            // hard conversation cap
 const MAX_CHARS = 2000;          // per user message
 const MODEL = "claude-sonnet-5"; // cost doctrine: Sonnet for chat; never Opus here
 
+// ---- S593 security pass: SSRF-safe site read + rate limit -------------------------------
+// The old check matched hostname text only, so 169.254.169.254, IPv6, decimal IPs and any
+// public name resolving to a private address got through, and redirects were followed blind.
+// Now every hop is http(s) on 80/443, and the address actually connected to is checked inside
+// the socket's own DNS lookup (no gap for DNS rebinding between check and connect).
+const ALLOWED_ORIGINS = ["https://kitfire.ai", "https://www.kitfire.ai"];
+
+function ipv4Blocked(ip) {
+  const p = ip.split(".").map(Number);
+  const [a, b] = p;
+  return a === 0 || a === 10 || a === 127 || a >= 224 ||
+    (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254) ||
+    (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) ||
+    (a === 192 && b === 0 && p[2] === 0) || (a === 198 && (b === 18 || b === 19));
+}
+function ipBlocked(ip) {
+  if (net.isIPv4(ip)) return ipv4Blocked(ip);
+  const v6 = ip.toLowerCase();
+  const mapped = v6.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
+  if (mapped) return ipv4Blocked(mapped[1]);
+  return v6 === "::" || v6 === "::1" || v6.startsWith("fc") || v6.startsWith("fd") ||
+    v6.startsWith("fe8") || v6.startsWith("fe9") || v6.startsWith("fea") || v6.startsWith("feb") ||
+    v6.startsWith("ff") || v6.startsWith("::ffff:") || v6.startsWith("64:ff9b:") || v6.startsWith("2002:");
+}
+function safeLookup(hostname, options, cb) {
+  dns.lookup(hostname, { all: true }, (err, addrs) => {
+    if (err) return cb(err);
+    const ok = addrs.find(a => !ipBlocked(a.address));
+    if (!ok || addrs.some(a => ipBlocked(a.address))) return cb(new Error("blocked address"));
+    if (options && options.all) return cb(null, [ok]);
+    cb(null, ok.address, ok.family);
+  });
+}
+function checkUrl(u) {
+  const url = new URL(u);
+  if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error("scheme");
+  if (url.username || url.password) throw new Error("credentials in url");
+  const port = url.port || (url.protocol === "https:" ? "443" : "80");
+  if (port !== "80" && port !== "443") throw new Error("port");
+  if (/(^|\.)kitfire\.ai\.?$/i.test(url.hostname)) throw new Error("self");
+  if (net.isIP(url.hostname.replace(/^\[|\]$/g, "")) && ipBlocked(url.hostname.replace(/^\[|\]$/g, "")))
+    throw new Error("blocked address");
+  return url;
+}
+function getOnce(url) {
+  return new Promise((resolve, reject) => {
+    const mod = url.protocol === "https:" ? https : http;
+    const req = mod.get(url, {
+      lookup: safeLookup, timeout: 8000,
+      headers: { "user-agent": "KitFire-Blaze-SiteRead/1.0 (+https://kitfire.ai)" },
+    }, res => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+        res.resume();
+        return resolve({ redirect: new URL(res.headers.location, url).href });
+      }
+      let body = "";
+      res.setEncoding("utf8");
+      res.on("data", c => { body += c; if (body.length > 60000) { body = body.slice(0, 60000); res.destroy(); resolve({ body }); } });
+      res.on("end", () => resolve({ body }));
+      res.on("error", reject);
+    });
+    req.on("timeout", () => req.destroy(new Error("timeout")));
+    req.on("error", reject);
+  });
+}
+async function safeFetchPage(u) {
+  let url = checkUrl(u);
+  for (let hop = 0; hop < 4; hop++) {
+    const r = await getOnce(url);
+    if (r.body !== undefined) return { href: url.href, html: r.body };
+    url = checkUrl(r.redirect);
+  }
+  throw new Error("too many redirects");
+}
+
+// Best-effort per-instance limits (serverless instances don't share memory).
+const hits = new Map();
+function limited(key, limit, windowMs) {
+  const now = Date.now();
+  const e = hits.get(key);
+  if (!e || e.resetAt <= now) {
+    hits.set(key, { n: 1, resetAt: now + windowMs });
+    if (hits.size > 5000) for (const [k, v] of hits) if (v.resetAt <= now) hits.delete(k);
+    return false;
+  }
+  return ++e.n > limit;
+}
+
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "https://kitfire.ai");
+  const origin = req.headers.origin || "";
+  res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0]);
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Vary", "Origin");
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
+  if (!ALLOWED_ORIGINS.includes(origin)) return res.status(403).json({ error: "forbidden" });
+  const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
+  if (limited(`chat:${ip}`, 30, 10 * 60 * 1000))
+    return res.status(429).json({ reply: "Lots of questions — love it. Give me a minute, or grab the free fit call: https://calendly.com/ceo-kitfire/30min" });
 
   try {
     const { messages } = req.body || {};
@@ -141,18 +240,11 @@ export default async function handler(req, res) {
       try {
         let u = (urlMatch[0] || "").trim();
         if (!/^https?:\/\//i.test(u)) u = "https://" + u;
-        const target = new URL(u);
-        // never self-fetch, never fetch private hosts
-        if (!/kitfire\.ai$/i.test(target.hostname) &&
-            !/^(localhost|127\.|10\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.)/.test(target.hostname)) {
-          const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 8000);
-          const page = await fetch(target.href, {
-            signal: ctrl.signal, redirect: "follow",
-            headers: { "user-agent": "KitFire-Blaze-SiteRead/1.0 (+https://kitfire.ai)" }
-          });
-          clearTimeout(t);
-          const html = (await page.text()).slice(0, 60000);
+        if (limited(`read:${ip}`, 5, 10 * 60 * 1000)) throw new Error("read limit");
+        const page = await safeFetchPage(u);
+        const target = new URL(page.href);
+        {
+          const html = page.html;
           const title = (html.match(/<title[^>]*>([^<]*)<\/title>/i) || [])[1] || "";
           const desc = (html.match(/name=["']description["'][^>]*content=["']([^"']*)/i) || [])[1] || "";
           const viewport = /name=["']viewport["']/i.test(html);
