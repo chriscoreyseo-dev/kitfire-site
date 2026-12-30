@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="contractors.css"/>
+<link rel="stylesheet" href="contractors.css?v=727"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,8 +37,7 @@
   "provider": { "@type": "Organization", "name": "KitFire", "legalName": "Kitfire AI Inc", "telephone": "+1-810-510-2801" },
   "areaServed": { "@type": "City", "name": "Brighton, Michigan" },
   "description": "An AI worker built for plumbers that answers burst-pipe and water-heater emergency calls, follows up on estimates, and logs every lead.",
-  "offers": [
-    { "@type": "Offer", "name": "KitFire", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "299", "priceCurrency": "USD", "unitText": "per month" }, "description": "Every AI worker in the catalog — installed, hosted, watched, and tuned." }]
+  "offers": [{"@type": "Offer", "name": "KitFire AI OS Essential", "description": "Up to 3 users. Small businesses. Setup is a one-time charge, separate from the monthly price. AI subscriptions and usage are paid by the customer.", "priceSpecification": [{"@type": "UnitPriceSpecification", "name": "One-time setup", "price": "2500", "priceCurrency": "USD"}, {"@type": "UnitPriceSpecification", "name": "Monthly service", "price": "300", "priceCurrency": "USD", "unitText": "per month"}]}, {"@type": "Offer", "name": "KitFire AI OS Professional", "description": "Up to 10 users. Growing businesses. Setup is a one-time charge, separate from the monthly price. AI subscriptions and usage are paid by the customer.", "priceSpecification": [{"@type": "UnitPriceSpecification", "name": "One-time setup", "price": "5000", "priceCurrency": "USD"}, {"@type": "UnitPriceSpecification", "name": "Monthly service", "price": "750", "priceCurrency": "USD", "unitText": "per month"}]}, {"@type": "Offer", "name": "KitFire AI OS Business", "description": "Multiple departments. Includes custom workflows. Setup is a one-time charge, separate from the monthly price. AI subscriptions and usage are paid by the customer.", "priceSpecification": [{"@type": "UnitPriceSpecification", "name": "One-time setup", "price": "10000", "priceCurrency": "USD"}, {"@type": "UnitPriceSpecification", "name": "Monthly service", "price": "1500", "priceCurrency": "USD", "unitText": "per month"}]}, {"@type": "Offer", "name": "KitFire AI OS Enterprise", "description": "Larger organizations. Includes custom integrations. Setup is a one-time charge, separate from the monthly price. AI subscriptions and usage are paid by the customer.", "priceSpecification": [{"@type": "UnitPriceSpecification", "name": "One-time setup", "minPrice": "25000", "priceCurrency": "USD"}, {"@type": "UnitPriceSpecification", "name": "Monthly service", "minPrice": "3000", "priceCurrency": "USD", "unitText": "per month"}]}, {"@type": "Offer", "name": "KitFire automation access", "description": "Access to KitFire's AI automations. Setup, integrations and custom work are not included.", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "299", "priceCurrency": "USD", "unitText": "per month"}}]
 }
 </script>
 <script type="application/ld+json">
@@ -48,7 +47,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "Can the AI worker triage a real plumbing emergency?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — it asks the questions that matter (is water actively leaking, is a main shutoff needed, how urgent), captures the address, and routes it to you or your on-call plumber immediately, day or night." } },
     { "@type": "Question", "name": "Will it sound like a robot to a panicked homeowner?", "acceptedAnswer": { "@type": "Answer", "text": "No — it's built to sound calm and competent, trained on your business facts, not a generic script. The best way to judge is to call (810) 510-2801 and hear our own AI worker answer." } },
-    { "@type": "Question", "name": "How much does this cost for a plumbing business?", "acceptedAnswer": { "@type": "Answer", "text": "$299 a month gets every AI worker in the catalog — quote follow-up is already included, not an upgrade." } }
+    { "@type": "Question", "name": "How much does this cost for a plumbing business?", "acceptedAnswer": { "@type": "Answer", "text": "Installed packages start at $2,500 setup plus $300 a month for up to 3 users. Up to 10 users is $5,000 setup plus $750 a month. Multiple departments with custom workflows is $10,000 plus $1,500 a month, and larger organizations start at $25,000 plus $3,000 a month. Setup is a one-time charge. You pay for your own AI subscriptions and usage. If you only want access to our automations, without setup, that is $299 a month. Phone answering is confirmed and priced in your written quote." } }
   ]
 }
 </script>
@@ -117,7 +116,7 @@
     <span class="eyebrow">Built for Brighton</span>
     <h2>Lake homes, old pipe, <span class="ember">and Livingston County winters.</span></h2>
     <p>Brighton's mix of lakefront cottages around Woodland Lake and Ore Lake, older homes near downtown, and newer subdivisions off Grand River each bring their own plumbing risk — seasonal cottages with pipes that freeze when a cottage sits closed too long, older galvanized lines that finally give out, and builder-grade water heaters in newer construction failing right on schedule. An AI worker built for your Brighton service area handles all of it the same way: answered fast, triaged correctly, and routed to you before the caller starts calling around.</p>
-    <div class="case-empty">Case study slot — reserved for the first Brighton plumbing client. Ask about being our launch reference.</div>
+    <div class="case-proof"><h3>A Michigan contractor we already work with</h3><p>C&amp;M Associates installs gymnasium equipment across Michigan. We built their 11-page website, an AI assistant that answers from the company's real facts, and an interactive map of their completed projects.</p><a href="https://kitfire.ai/preview/cm/preview.html">See the C&amp;M build</a></div>
   </div>
 </section>
 
@@ -136,16 +135,15 @@
 
 <section class="lp-section" id="pricing">
   <div class="wrap">
-    <span class="eyebrow">Pricing</span>
-    <h2>One price. <span class="ember">Every agent included.</span></h2>
-    <div class="plans-mini">
-      <div class="plan-mini hot">
-        <span class="name">KitFire</span>
-        <div class="price">$299<small>/month</small></div>
-        <p class="under">Every AI worker in the catalog, running together. No starter tier, no per-agent add-ons.</p>
-        <a class="btn" href="https://app.kitfire.ai" target="_blank" rel="noopener">Get started — $299/month</a>
-      </div>
+    <h2>Priced by the size of your business.</h2>
+    <p>We set it up, train your crew, and keep it working. Setup is a one-time charge. You pay for your own AI subscriptions and usage.</p>
+    <div class="plans-mini four">
+      <div class="plan-mini"><h3 class="name">Essential</h3><p class="who">Up to 3 users</p><dl><div><dt>One-time setup</dt><dd>$2,500</dd></div><div><dt>Then each month</dt><dd>$300</dd></div></dl><p class="under">Small businesses.</p><a class="btn ghost" href="../?package=essential#start">Ask about Essential</a></div>
+      <div class="plan-mini"><h3 class="name">Professional</h3><p class="who">Up to 10 users</p><dl><div><dt>One-time setup</dt><dd>$5,000</dd></div><div><dt>Then each month</dt><dd>$750</dd></div></dl><p class="under">Growing businesses.</p><a class="btn ghost" href="../?package=professional#start">Ask about Professional</a></div>
+      <div class="plan-mini"><h3 class="name">Business</h3><p class="who">Multiple departments</p><dl><div><dt>One-time setup</dt><dd>$10,000</dd></div><div><dt>Then each month</dt><dd>$1,500</dd></div></dl><p class="under">Includes custom workflows.</p><a class="btn ghost" href="../?package=business#start">Ask about Business</a></div>
+      <div class="plan-mini"><h3 class="name">Enterprise</h3><p class="who">Larger organizations</p><dl><div><dt>One-time setup</dt><dd>$25,000+</dd></div><div><dt>Then each month</dt><dd>$3,000+</dd></div></dl><p class="under">Includes custom integrations.</p><a class="btn ghost" href="../?package=enterprise#start">Ask about Enterprise</a></div>
     </div>
+    <p class="access-line">Only want access to our automations, without setup? That is <a href="https://app.kitfire.ai" target="_blank" rel="noopener">$299 a month</a>. Phone answering is confirmed and priced in your written quote, along with your support limits.</p>
   </div>
 </section>
 
@@ -156,7 +154,7 @@
     <div class="faq-list">
       <details class="qa"><summary>Can the AI worker triage a real plumbing emergency?</summary><div class="a">Yes — it asks the questions that matter (is water actively leaking, is a main shutoff needed, how urgent), captures the address, and routes it to you or your on-call plumber immediately, day or night.</div></details>
       <details class="qa"><summary>Will it sound like a robot to a panicked homeowner?</summary><div class="a">No — it's built to sound calm and competent, trained on your business facts, not a generic script. The best way to judge is to call (810) 510-2801 and hear our own AI worker answer.</div></details>
-      <details class="qa"><summary>How much does this cost for a plumbing business?</summary><div class="a">$299 a month gets every AI worker in the catalog — quote follow-up is already included, not an upgrade.</div></details>
+      <details class="qa"><summary>How much does this cost for a plumbing business?</summary><div class="a">Installed packages start at $2,500 setup plus $300 a month for up to 3 users. Up to 10 users is $5,000 setup plus $750 a month. Multiple departments with custom workflows is $10,000 plus $1,500 a month, and larger organizations start at $25,000 plus $3,000 a month. Setup is a one-time charge. You pay for your own AI subscriptions and usage. If you only want access to our automations, without setup, that is $299 a month. Phone answering is confirmed and priced in your written quote.</div></details>
     </div>
   </div>
 </section>

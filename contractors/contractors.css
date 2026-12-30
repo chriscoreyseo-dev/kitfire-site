@@ -133,3 +133,13 @@ section{padding:70px 0}
   .btn:hover,.tc-list a:hover{transform:none}
   html{scroll-behavior:auto}
 }
+
+/* S727 packages */
+.plans-mini.four{grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1080px){.plans-mini.four{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.plans-mini.four{grid-template-columns:1fr}}
+.plans-mini.four h3{margin:0;font-size:1.2rem}.plans-mini.four .who{color:var(--ink);font-size:.95rem;margin:2px 0 16px}
+.plans-mini.four dl{margin:0 0 14px}.plans-mini.four dl div{padding:11px 0;border-top:1px solid var(--line)}
+.plans-mini.four dt{color:var(--muted);font-size:.86rem}.plans-mini.four dd{margin:0;font:800 1.6rem/1.25 'Sora',sans-serif}
+.access-line{margin-top:26px;max-width:72ch}.access-line a,.case-proof a{color:var(--ember1)}
+.case-proof{border-left:3px solid var(--ember1);padding:4px 0 4px 24px;margin-top:28px;max-width:72ch}.case-proof h3{margin:0 0 6px}

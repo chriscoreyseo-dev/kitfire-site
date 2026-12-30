@@ -15,8 +15,8 @@
   }
   // Approved offer FAQ: the legacy AI service still has older commercial grounding.
   // Keep price/buildout answers authoritative until that service is updated.
-  var OFFER = 'Current KitFire offer: $299/month for access to our AI automations (Forge). Custom buildout, setup, websites, funnels, and profile work are scoped and quoted separately; they are not included in the $299. For your project quote, use the free audit form at https://kitfire.ai/#start.';
-  var COMMERCIAL = /(?:[$€£]|\b(?:cost|price|pricing|fee|fees|payment|pay|paid|plan|plans|tier|tiers|budget|afford|buildout|setup|install|installed|installation|included|includes|include|subscription|monthly|per month)\b|what do i actually get)/i;
+  var OFFER = 'KitFire AI OS, installed for your business: Essential, up to 3 users, $2,500 setup + $300/month. Professional, up to 10 users, $5,000 + $750/month. Business, multiple departments and custom workflows, $10,000 + $1,500/month. Enterprise, from $25,000 + from $3,000/month. Setup is a one-time charge, and you pay for your own AI subscriptions and usage. Only want access to our automations, without setup? That is $299/month. Websites and marketing are quoted separately, and phone answering is confirmed in your written quote. Get yours at https://kitfire.ai/#start.';
+  var COMMERCIAL = /(?:[$€£]|\b(?:how much|package|packages|enterprise|quote|cost|price|pricing|fee|fees|payment|pay|paid|plan|plans|tier|tiers|budget|afford|buildout|setup|install|installed|installation|included|includes|include|subscription|monthly|per month)\b|what do i actually get)/i;
   var API = "https://obwjlqrzshdglrccsbtl.supabase.co/functions/v1/kitfire-chat";
   var OPEN = "I'm Blaze — KitFire's AI, not a canned chat script. Fair warning: you're testing the product right now. We build assistants like me for our clients. What's eating your week?";
   var FALLBACK = "Connection hiccup on my end — but the five-minute form right on this page reaches a human within 24 hours. Or email ceo@kitfire.ai.";
@@ -45,7 +45,7 @@
   el.innerHTML = '<button class="bub" aria-label="Chat with Blaze, KitFire\'s AI assistant">🔥</button>' +
     '<div class="box" role="dialog" aria-label="Blaze, KitFire\'s AI assistant">' +
     '<div class="hd"><span><b>Blaze</b> · KitFire\'s AI (yes, really)</span><button aria-label="Close chat">✕</button></div>' +
-    '<p style="margin:0;padding:9px 14px;background:#241a12;color:#ffd9b8;font-size:12px;line-height:1.4">$299/month · AI automation access. Custom buildout quoted separately.</p><div class="log" role="log" aria-live="polite" aria-relevant="additions text"></div><div class="chips"></div>' +
+    '<p style="margin:0;padding:9px 14px;background:#241a12;color:#ffd9b8;font-size:12px;line-height:1.4">Installed packages from $2,500 setup + $300/month. Automation access only: $299/month.</p><div class="log" role="log" aria-live="polite" aria-relevant="additions text"></div><div class="chips"></div>' +
     '<form><input placeholder="Type it straight — I can take it" maxlength="600" aria-label="Your message"/><button aria-label="Send">→</button></form></div>';
   document.body.appendChild(el);
 
