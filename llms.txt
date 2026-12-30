@@ -1,6 +1,6 @@
 # KitFire
 
-> KitFire is the AI that manages your other AI workers — installed in your business, watched, and kept working. A done-for-you AI operations company for small businesses: KitFire installs AI workers (email handling, Google review responses, quote and lead follow-up, website assistants, phone answering) and then runs and tunes them, with a human approving all public output. Based in Flushing, Michigan; serves Genesee and Livingston County and beyond. Installed packages start at $2,500 setup plus $300/month; automation access with a private Slack group is $299/month, with installation as a separate cost.
+> KitFire is the AI that manages your other AI workers — installed in your business, watched, and kept working. A done-for-you AI operations company for small businesses: KitFire installs AI workers (email handling, Google review responses, quote and lead follow-up, website assistants, phone answering) and then runs and tunes them, with a human approving all public output. Based in Flushing, Michigan; serves Genesee and Livingston County and beyond. Installed packages start at $2,500 setup plus $300/month; automation access with a private Slack group is $299/month, with installation a separate one-time $2,500.
 
 ## What KitFire is
 - **Category:** the AI manager — the AI that coaches and runs your other AI workers as a team, checks the work, and reports back, misses included.
@@ -21,7 +21,7 @@ KitFire AI OS, installed for your business. Setup is a one-time charge, separate
 - **Business** (multiple departments; user count, workflows and customization set in the quote): $10,000 setup, then $1,500/month.
 - **Enterprise** (larger organizations; tailored quote): $25,000+ setup, then $3,000+/month.
 - **In all four packages:** a private Slack group for the customer's company, set up with them. KitFire AI checks it every 15 minutes and brings in a person when needed. This is a checking interval, not a guaranteed response or resolution time.
-- **Automation access:** $299/month. It includes a private Slack group for your company, checked by KitFire AI every 15 minutes. Installation is a separate cost, and every installation includes Slack support. Integrations and custom work are not included.
+- **Automation access:** $299/month. It includes a private Slack group for your company, checked by KitFire AI every 15 minutes. Installation is a separate one-time $2,500, and every installation includes Slack support. Integrations and custom work are not included.
 - Customers pay for their own AI subscriptions and usage.
 - The written quote sets out support, coverage, integrations, delivery, training, and maintenance. Nothing is unlimited.
 - AI Office (managed service), phone answering, websites, marketing, and significant custom work are quoted separately.

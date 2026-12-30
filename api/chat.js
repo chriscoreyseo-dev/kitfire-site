@@ -28,7 +28,7 @@ Enterprise, from $25,000 + from $3,000/month, tailored quote.
 Setup is a one-time charge, and you pay for your own AI subscriptions and usage.
 Every package includes a private Slack group for your company, checked by KitFire AI every 15 minutes.
 AI Office, websites, marketing, phone answering, and significant custom work are quoted separately.
-Only want our automations and a private Slack group? That plan is $299/month, and installation is a separate cost.
+Only want our automations and a private Slack group? That plan is $299/month, and installation is a separate one-time $2,500.
 Get your quote at https://kitfire.ai/#start.
 The 15 minutes is a checking interval, not a promised response or fix time.
 If asked for discounts, custom numbers, or "what would MY price be": you don't set
