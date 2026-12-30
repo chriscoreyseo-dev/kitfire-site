@@ -90,6 +90,7 @@
         if (timer) clearTimeout(timer);
         t.remove();
         if (!d.reply) throw new Error("empty");
+        d.reply = d.reply.replace(/510([\s.\-]*)2601/g, '510$12801'); // the AI service still knows a wrong number
         if (COMMERCIAL.test(d.reply)) d.reply = 'Approved pricing FAQ — ' + OFFER;
         else if (/\b(?:slack|sla|response times?|24\/7|15[- ]minutes?)\b/i.test(d.reply)) d.reply = SUPPORT;
         hist.push({ role: "assistant", content: d.reply });
