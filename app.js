@@ -62,8 +62,8 @@ form.querySelectorAll('input').forEach(input => input.addEventListener('input', 
 const totals = {
   essential: 'Essential comes to $2,800 for setup and the first month, then $300 a month.',
   professional: 'Professional comes to $5,750 for setup and the first month, then $750 a month.',
-  business: 'Business comes to $11,500 for setup and the first month, then $1,500 a month.',
-  enterprise: 'Enterprise starts at $28,000 for setup and the first month, then from $3,000 a month. We quote it after a scoping call.'
+  business: 'Business comes to $11,500 for setup and the first month, then $1,500 a month. Your user count and workflows are set in the quote.',
+  enterprise: 'Enterprise starts at $28,000 for setup and the first month, then from $3,000 a month. Your quote is tailored to your organization.'
 };
 function pickPackage(key) {
   if (!Object.hasOwn(totals, key)) return;

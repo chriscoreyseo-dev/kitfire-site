@@ -13,10 +13,12 @@
     document.body.appendChild(live);
     return;
   }
-  // Approved offer FAQ: the legacy AI service still has older commercial grounding.
-  // Keep price/buildout answers authoritative until that service is updated.
-  var OFFER = 'KitFire AI OS, installed for your business: Essential, up to 3 users, $2,500 setup + $300/month. Professional, up to 10 users, $5,000 + $750/month. Business, multiple departments and custom workflows, $10,000 + $1,500/month. Enterprise, from $25,000 + from $3,000/month. Setup is a one-time charge, and you pay for your own AI subscriptions and usage. Only want access to our automations, without setup? That is $299/month. Websites and marketing are quoted separately, and phone answering is confirmed in your written quote. Get yours at https://kitfire.ai/#start.';
-  var COMMERCIAL = /(?:[$€£]|\b(?:how much|package|packages|enterprise|quote|cost|price|pricing|fee|fees|payment|pay|paid|plan|plans|tier|tiers|budget|afford|buildout|setup|install|installed|installation|included|includes|include|subscription|monthly|per month)\b|what do i actually get)/i;
+  // Approved offer and support answers (S727-DRL-02). These stay fixed here so the AI
+  // service can never improvise a price or a support promise.
+  var OFFER = 'KitFire AI OS, installed for your business: Essential, up to 3 users, $2,500 setup + $300/month. Professional, up to 10 users, $5,000 + $750/month. Business, multiple departments, $10,000 + $1,500/month, with user count and workflows set in your quote. Enterprise, from $25,000 + from $3,000/month, tailored quote. Setup is a one-time charge, and you pay for your own AI subscriptions and usage. Every package includes a private Slack group for your company, checked by KitFire AI every 15 minutes. AI Office, websites, marketing, phone answering, and significant custom work are quoted separately. Only want access to our automations, with no installation? That is a separate plan at $299/month. Get your quote at https://kitfire.ai/#start.';
+  var SUPPORT = 'Every installed package includes a private Slack group for your company, and we help you set it up. KitFire AI checks it every 15 minutes and brings in a person when needed. That is how often we check, not a promised response or fix time. Your written quote spells out what support covers. Ask for one at https://kitfire.ai/#start.';
+  var HELP = /\b(?:slack|sla|response times?|turnaround|24\/7|15[- ]minutes?|(?:offer|get|provide|have|ongoing|technical|tech|your|does|kind of|include) support|support (?:hours|group|work|plan|included|like))\b|^\W*support\W*$/i;
+  var COMMERCIAL = /(?:[$€£]|\b(?:how much|package|packages|enterprise|quote|cost|price|pricing|fee|fees|payment|pay|paid|plan|plans|tier|tiers|ai office|budget|afford|buildout|setup|install|installed|installation|included|includes|include|subscription|monthly|per month)\b|what do i actually get)/i;
   var API = "https://obwjlqrzshdglrccsbtl.supabase.co/functions/v1/kitfire-chat";
   var OPEN = "I'm Blaze — KitFire's AI, not a canned chat script. Fair warning: you're testing the product right now. We build assistants like me for our clients. What's eating your week?";
   var FALLBACK = "Connection hiccup on my end — but the five-minute form right on this page reaches a human within 24 hours. Or email ceo@kitfire.ai.";
@@ -45,7 +47,7 @@
   el.innerHTML = '<button class="bub" aria-label="Chat with Blaze, KitFire\'s AI assistant">🔥</button>' +
     '<div class="box" role="dialog" aria-label="Blaze, KitFire\'s AI assistant">' +
     '<div class="hd"><span><b>Blaze</b> · KitFire\'s AI (yes, really)</span><button aria-label="Close chat">✕</button></div>' +
-    '<p style="margin:0;padding:9px 14px;background:#241a12;color:#ffd9b8;font-size:12px;line-height:1.4">Installed packages from $2,500 setup + $300/month. Automation access only: $299/month.</p><div class="log" role="log" aria-live="polite" aria-relevant="additions text"></div><div class="chips"></div>' +
+    '<p style="margin:0;padding:9px 14px;background:#241a12;color:#ffd9b8;font-size:12px;line-height:1.4">Installed packages from $2,500 setup + $300/month. Automation access only, no installation: $299/month.</p><div class="log" role="log" aria-live="polite" aria-relevant="additions text"></div><div class="chips"></div>' +
     '<form><input placeholder="Type it straight — I can take it" maxlength="600" aria-label="Your message"/><button aria-label="Send">→</button></form></div>';
   document.body.appendChild(el);
 
@@ -72,6 +74,7 @@
     chips.innerHTML = "";
     add(v, "me"); hist.push({ role: "user", content: v });
     inp.value = "";
+    if (HELP.test(v) && !COMMERCIAL.test(v)) { add(SUPPORT, 'ai'); hist.push({role:'assistant',content:SUPPORT}); return; }
     if (COMMERCIAL.test(v)) { add('Approved pricing FAQ — ' + OFFER, 'ai'); hist.push({role:'assistant',content:OFFER}); return; }
     inp.disabled = true;
     var t = add("Blaze is typing…", "ai typing");
@@ -88,6 +91,7 @@
         t.remove();
         if (!d.reply) throw new Error("empty");
         if (COMMERCIAL.test(d.reply)) d.reply = 'Approved pricing FAQ — ' + OFFER;
+        else if (/\b(?:slack|sla|response times?|24\/7|15[- ]minutes?)\b/i.test(d.reply)) d.reply = SUPPORT;
         hist.push({ role: "assistant", content: d.reply });
         add(d.reply, "ai");
       })
