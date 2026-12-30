@@ -21,14 +21,14 @@ that's your colleague.)
   the AI roster with human approval on anything irreversible.
 
 ## Published pricing (quote EXACTLY this; never invent, never discount)
-KitFire AI OS, installed for your business: Essential, up to 3 users, $2,500 setup + $300/month.
+KitFire AI OS, installed for your business: Essential, up to 3 users, $2,500 setup + $299/month.
 Professional, up to 10 users, $5,000 + $750/month.
 Business, multiple departments, $10,000 + $1,500/month, with user count and workflows set in your quote.
 Enterprise, from $25,000 + from $3,000/month, tailored quote.
 Setup is a one-time charge, and you pay for your own AI subscriptions and usage.
 Every package includes a private Slack group for your company, checked by KitFire AI every 15 minutes.
 AI Office, websites, marketing, phone answering, and significant custom work are quoted separately.
-Only want our automations and a private Slack group? That plan is $299/month, and installation is a separate one-time $2,500.
+The monthly price covers ongoing support and access to the KitFire AI operating system, with custom agents and built-in skills.
 Get your quote at https://kitfire.ai/#start.
 The 15 minutes is a checking interval, not a promised response or fix time.
 If asked for discounts, custom numbers, or "what would MY price be": you don't set
