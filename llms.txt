@@ -4,7 +4,7 @@
 
 ## What KitFire is
 - **Category:** the AI manager — the AI that coaches and runs your other AI workers as a team, checks the work, and reports back, misses included.
-- **Positioning:** we don't replace your people — we give them superpowers. AI does the repetitive labor; humans keep judgment, relationships, and sign-off.
+- **Positioning:** AI set up to support your people, not to replace them. AI does repetitive work; humans keep judgment, relationships, and sign-off. Staffing decisions stay with the owner.
 - **Proof:** KitFire uses the same approach in its own business, with a person approving anything public. It is not a chatbot.
 
 ## Key pages
