@@ -8,8 +8,8 @@
   if (!['https://kitfire.ai', 'https://www.kitfire.ai'].includes(window.location.origin)) {
     var live = document.createElement('a');
     live.href = 'https://kitfire.ai/#blaze-chat';
-    live.textContent = 'Chat live with Blaze ↗';
-    live.style.cssText = 'position:fixed;bottom:22px;right:22px;z-index:9999;background:#ff8a1e;color:#171719;padding:14px 20px;border-radius:30px;font:700 14px system-ui;box-shadow:0 4px 20px #0003';
+    live.textContent = 'Chat live with Blaze';
+    live.style.cssText = 'position:fixed;bottom:22px;right:22px;z-index:9999;background:#0b1838;color:#fff;text-decoration:none;padding:16px 20px;border-radius:15px;font:600 16px system-ui;box-shadow:0 4px 20px #0003';
     document.body.appendChild(live);
     return;
   }
@@ -24,31 +24,33 @@
   var FALLBACK = "Connection hiccup on my end — but the five-minute form right on this page reaches a human within 24 hours. Or email ceo@kitfire.ai.";
   var STARTERS = ["What does it cost?", "What do I actually get?", "Show me real work"];
 
-  var CSS = "#kfw{position:fixed;bottom:22px;right:22px;z-index:9999;font-family:'Inter',-apple-system,'Segoe UI',sans-serif}" +
-    "#kfw .bub{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#ff8a1e,#ff3d2e);border:none;cursor:pointer;box-shadow:0 6px 24px rgba(255,110,30,.45);font-size:26px;transition:transform .2s}" +
-    "#kfw .bub:hover{transform:scale(1.08)}" +
-    "#kfw .box{display:none;flex-direction:column;width:350px;max-width:92vw;height:480px;max-height:76vh;background:#111116;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;box-shadow:0 12px 48px rgba(0,0,0,.55)}" +
+  var CSS = "#kfw{position:fixed;bottom:22px;right:22px;z-index:9999;font-family:'Red Hat Text',system-ui,sans-serif;color:#0b1838}" +
+    "#kfw .bub{min-height:56px;padding:0 20px;border-radius:15px;background:#0b1838;color:#fff;border:0;cursor:pointer;font:600 1rem/1 'Red Hat Text',system-ui,sans-serif;display:flex;align-items:center;gap:10px;box-shadow:0 18px 40px -14px rgba(11,24,56,.55);transition:background .18s}" +
+    "#kfw .bub img{width:24px;height:24px;border-radius:0}#kfw .bub:hover{background:#142450}" +
+    "@media(max-width:620px){#kfw{right:18px;bottom:18px}#kfw .bub{width:56px;padding:0;justify-content:center}#kfw .bub span{display:none}}" +
+    "#kfw .box{display:none;flex-direction:column;width:380px;max-width:calc(100vw - 36px);height:540px;max-height:78vh;background:#fff;border:1px solid #dde4ef;border-radius:15px;overflow:hidden;box-shadow:0 30px 80px -24px rgba(11,24,56,.45)}" +
     "#kfw.open .box{display:flex}#kfw.open .bub{display:none}" +
-    "#kfw .hd{padding:12px 14px;background:#1b1b24;font-size:.85rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)}" +
-    "#kfw .hd b{color:#ff8a1e}#kfw .hd button{background:none;border:none;color:#a7a3ad;cursor:pointer;font-size:16px}" +
-    "#kfw .log{flex:1;overflow-y:auto;padding:12px;font-size:.9rem;line-height:1.5;color:#f4f1ee}" +
-    "#kfw .m{margin:0 0 10px;padding:9px 12px;border-radius:12px;max-width:88%;white-space:pre-wrap}" +
-    "#kfw .ai{background:#1e1e26;color:#f4f1ee}#kfw .me{background:#2a1608;color:#ffd9b8;margin-left:auto}" +
-    "#kfw .typing{color:#a7a3ad;font-style:italic}" +
-    "#kfw .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 10px}" +
-    "#kfw .chip{border:1px solid rgba(255,138,30,.45);border-radius:999px;background:transparent;color:#ffb27a;font:inherit;font-size:.82rem;padding:7px 14px;cursor:pointer;transition:background .2s}" +
-    "#kfw .chip:hover{background:rgba(255,138,30,.14)}" +
-    "#kfw form{display:flex;border-top:1px solid rgba(255,255,255,.1)}" +
-    "#kfw input{flex:1;min-width:0;width:auto;background:#15151c;border:none;color:#f4f1ee;padding:12px;font-size:.9rem;outline:none;font-family:inherit}" +
-    "#kfw form button{background:linear-gradient(135deg,#ff8a1e,#ff3d2e);border:none;color:#fff;font-weight:700;padding:0 16px;cursor:pointer;font-family:inherit}";
+    "#kfw .hd{padding:14px 10px 14px 20px;font-size:1rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dde4ef}" +
+    "#kfw .hd b{font-weight:600}#kfw .hd button{width:44px;height:44px;border-radius:15px;background:none;border:0;color:#4a5873;cursor:pointer;font-size:16px}#kfw .hd button:hover{background:#f3f6fb}" +
+    "#kfw .price{margin:0;padding:11px 20px;background:#fff0e9;color:#8d2500;font-size:.9375rem;line-height:1.4}" +
+    "#kfw .log{flex:1;overflow-y:auto;padding:18px;font-size:1rem;line-height:1.5}" +
+    "#kfw .m{margin:0 0 12px;padding:12px 16px;border-radius:15px;max-width:88%;width:fit-content;white-space:pre-wrap;overflow-wrap:anywhere}" +
+    "#kfw .ai{background:#f3f6fb;color:#0b1838}#kfw .me{background:#1747e0;color:#fff;margin-left:auto}" +
+    "#kfw .typing{color:#4a5873}" +
+    "#kfw .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px}" +
+    "#kfw .chip{min-height:42px;border:1.5px solid #dde4ef;border-radius:15px;background:#fff;color:#0b1838;font:500 .9375rem/1.2 'Red Hat Text',system-ui,sans-serif;padding:0 14px;cursor:pointer}" +
+    "#kfw .chip:hover{border-color:#0b1838}" +
+    "#kfw form{display:flex;gap:8px;padding:12px;border-top:1px solid #dde4ef}" +
+    "#kfw input{flex:1;min-width:0;min-height:48px;background:#fff;border:1.5px solid #c3cddd;border-radius:15px;color:#0b1838;padding:0 16px;font:400 1rem 'Red Hat Text',system-ui,sans-serif;outline:0}#kfw input:focus{border-color:#1747e0;box-shadow:0 0 0 3px #b9caff}" +
+    "#kfw form button{min-width:72px;border-radius:15px;background:#db3a00;border:0;color:#fff;font-weight:600;cursor:pointer;font-family:inherit;font-size:1rem}#kfw form button:hover{background:#bd3200}";
 
   var style = document.createElement("style"); style.textContent = CSS; document.head.appendChild(style);
   var el = document.createElement("div"); el.id = "kfw";
-  el.innerHTML = '<button class="bub" aria-label="Chat with Blaze, KitFire\'s AI assistant">🔥</button>' +
+  el.innerHTML = '<button class="bub" aria-label="Chat with Blaze, KitFire\'s AI assistant"><img src="/assets/favicon.svg" alt=""><span>Ask Blaze</span></button>' +
     '<div class="box" role="dialog" aria-label="Blaze, KitFire\'s AI assistant">' +
-    '<div class="hd"><span><b>Blaze</b> · KitFire\'s AI (yes, really)</span><button aria-label="Close chat">✕</button></div>' +
-    '<p style="margin:0;padding:9px 14px;background:#241a12;color:#ffd9b8;font-size:12px;line-height:1.4">Installed packages from $2,500 setup + $299/month.</p><div class="log" role="log" aria-live="polite" aria-relevant="additions text"></div><div class="chips"></div>' +
-    '<form><input placeholder="Type it straight — I can take it" maxlength="600" aria-label="Your message"/><button aria-label="Send">→</button></form></div>';
+    '<div class="hd"><span><b>Blaze</b>, KitFire\'s AI (yes, really)</span><button aria-label="Close chat">✕</button></div>' +
+    '<p class="price">Installed packages from $2,500 setup + $299/month.</p><div class="log" role="log" aria-live="polite" aria-relevant="additions text"></div><div class="chips"></div>' +
+    '<form><input placeholder="Type it straight — I can take it" maxlength="600" aria-label="Your message"/><button>Send</button></form></div>';
   document.body.appendChild(el);
 
   var log = el.querySelector(".log"), form = el.querySelector("form"),

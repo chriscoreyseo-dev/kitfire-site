@@ -1,20 +1,14 @@
 'use strict';
-const menuButton = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('#primary-nav');
-function closeMenu() { navigation.classList.remove('open'); menuButton.setAttribute('aria-expanded', 'false'); }
-menuButton.addEventListener('click', () => { const open = navigation.classList.toggle('open'); menuButton.setAttribute('aria-expanded', String(open)); });
-navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-document.addEventListener('keydown', event => { if (event.key === 'Escape' && navigation.classList.contains('open')) { closeMenu(); menuButton.focus(); } });
-
 const examples = {
-  questions: {person:'A CUSTOMER, AFTER HOURS', question:'“Do you install equipment in existing gyms, or just new builds?”', worker:'YOUR WEBSITE ASSISTANT', answer:'“We do both. Tell me a little about your space and I can help you get the right person involved.”', outcome:'Question answered. Next conversation started.'},
-  followup: {person:'A QUOTE THAT NEEDS A FOLLOW-UP', question:'You sent the estimate. Then the rest of the day happened.', worker:'YOUR FOLLOW-UP WORKER · SAMPLE DRAFT', answer:'“Hi Alex, just checking in on the estimate we sent over. Any questions I can help with before you decide?”', outcome:'Follow-up drafted. Ready for review.'},
-  reviews: {person:'A NEW GOOGLE REVIEW', question:'“The team showed up on time and left everything spotless. Would recommend.”', worker:'YOUR REVIEW WORKER · SAMPLE DRAFT', answer:'“Thank you for taking the time to share this. We’re glad the crew took good care of your space—it means a lot.”', outcome:'A thoughtful response, ready to approve.'}
+  questions: {person:'A customer, after hours', question:'“Do you install equipment in existing gyms, or just new builds?”', worker:'Your website assistant', answer:'“We do both. Tell me a little about your space and I can help you get the right person involved.”', outcome:'Question answered. Next conversation started.'},
+  followup: {person:'A quote that needs a follow-up', question:'You sent the estimate. Then the rest of the day happened.', worker:'Your follow-up worker, sample draft', answer:'“Hi Alex, just checking in on the estimate we sent over. Any questions I can help with before you decide?”', outcome:'Follow-up drafted. Ready for review.'},
+  reviews: {person:'A new Google review', question:'“The team showed up on time and left everything spotless. Would recommend.”', worker:'Your review worker, sample draft', answer:'“Thank you for taking the time to share this. We’re glad the crew took good care of your space—it means a lot.”', outcome:'A thoughtful response, ready to approve.'}
 };
 document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
   const example = examples[button.dataset.example];
   document.querySelectorAll('[data-example]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
   Object.entries(example).forEach(([key,value]) => { document.getElementById('example-' + key).textContent = value; });
+  const stage = document.querySelector('.example'); stage.classList.remove('swap'); void stage.offsetWidth; stage.classList.add('swap');
 }));
 
 const form = document.getElementById('intake-form');

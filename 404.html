@@ -1,44 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found — KitFire</title>
-<meta name="robots" content="noindex"/>
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0a0a0c; --ink:#f4f1ee; --muted:#a7a3ad;
-  --ember1:#ff8a1e; --ember2:#ff3d2e;
-  --grad:linear-gradient(100deg,var(--ember1),var(--ember2));
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,'Segoe UI',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden}
-.glow{position:fixed;left:50%;top:38%;width:640px;height:640px;transform:translate(-50%,-50%);pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(255,138,30,.13) 0%,rgba(255,61,46,.05) 40%,transparent 68%)}
-.box{position:relative;max-width:560px}
-.logo{display:inline-flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:800;font-size:1.15rem;text-decoration:none;color:var(--ink);margin-bottom:34px}
-.logo .flame{width:26px;height:26px;border-radius:8px;background:var(--grad);position:relative;box-shadow:0 0 22px rgba(255,110,30,.5)}
-.logo .flame::after{content:"";position:absolute;inset:6px 8px 7px;background:var(--bg);border-radius:3px 8px 3px 8px;transform:rotate(-8deg)}
-.code{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(5rem,18vw,8.5rem);line-height:1;letter-spacing:-.04em;background:linear-gradient(100deg,var(--ember1),var(--ember2),#ffb347,var(--ember1));background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:emberflow 7s ease-in-out infinite}
-@keyframes emberflow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-h1{font-family:'Sora',sans-serif;font-size:clamp(1.4rem,4.5vw,2rem);letter-spacing:-.03em;margin:14px 0 12px}
-p{color:var(--muted);line-height:1.65;margin-bottom:30px}
-.btn{display:inline-block;background:var(--grad);color:#fff;font-weight:700;font-size:.98rem;padding:14px 28px;border-radius:999px;text-decoration:none;box-shadow:0 8px 28px rgba(255,90,30,.35);transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-@media (prefers-reduced-motion:reduce){.code{animation:none}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kf.css?v=728">
+<script src="/kf.js?v=728" defer></script>
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
-<div class="box">
-  <a class="logo" href="/"><span class="flame" aria-hidden="true"></span>KitFire</a>
-  <div class="code">404</div>
-  <h1>This page clocked out.</h1>
-  <p>The rest of us never do. The page you're after moved or never existed — but everything worth seeing is one click away.</p>
-  <a class="btn" href="/">Back to KitFire</a>
-</div>
+<header class="site-head wrap"><div class="bar">
+    <a class="brand" href="/" aria-label="KitFire home"><img src="/assets/favicon.svg" width="34" height="34" alt="">KitFire</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Main navigation"><a href="/#workers">Services</a><a href="/portfolio.html">Our work</a><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/contractors/">Contractors</a><a href="/blog/">Blog</a></nav>
+    <a class="button" href="/#start">Get a free AI audit</a>
+  </div></header>
+<main id="main"><section class="lp-hero"><div class="wrap"><div class="flame" aria-hidden="true"></div><div class="inner"><h1>This page clocked out.</h1><p class="lead">The page you’re after moved or never existed. Everything else is one click away.</p><div class="cta-row"><a class="btn" href="/">Back to KitFire</a></div></div></div></section></main>
+<footer class="foot"><div class="wrap"><div class="foot-in">
+  <div class="foot-top"><a class="brand" href="/"><img src="/assets/favicon.svg" width="34" height="34" alt="">KitFire</a><p>AI-operated. Human-approved. Built in Michigan.</p><a href="tel:+18105102801">(810) 510-2801</a></div>
+  <div class="foot-links"><a href="/done-for-you-ai-operations/">AI operations</a><a href="/what-is-an-ai-manager/">AI manager</a><a href="/ai-manager-vs-ai-employee/">AI manager vs. AI employee</a><a href="/how-kitfire-works/">How KitFire works</a><a href="/loop-engineering/">Loop engineering</a><a href="/contractors/">For contractors</a><a href="/portfolio.html">Portfolio</a><a href="/blog/">Blog</a></div>
+  <div class="foot-bottom"><span>© 2027 KitFire. <a href="/privacy.html">Privacy</a></span><span>Genesee &amp; Livingston County in person. Businesses everywhere, remotely.</span></div>
+</div></div></footer>
 </body>
 </html>
