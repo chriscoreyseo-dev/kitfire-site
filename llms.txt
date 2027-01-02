@@ -19,7 +19,7 @@
 - [KitFire Panel](https://chromewebstore.google.com/detail/kmhimeimcadinbdhjbafbfkpgnfblljm): the KitFire browser extension on the Chrome Web Store — AI workers for your inbox and browser.
 
 ## Selected work
-- **MarketHive** (https://markethive.com/), a social network and marketing platform: KitFire redesigned the public homepage and the interface members use after they sign in, and built the AI inside it, including Smart Mail (email follow-up, with an AI agent that helps write it) and the AI Blog Autopilot (writes and publishes a fresh blog post for a member every week).
+- **MarketHive** (https://markethive.com/), a social network and marketing platform: KitFire redesigned the public homepage and the interface members use after they sign in, and built the AI inside it, including Smart Mail (email follow-up, with autoresponder series that send themselves, one-time broadcasts, and an AI agent that writes the emails) and the AI Blog Autopilot (writes and publishes a fresh blog post for a member every week). KitFire also produced the front page tour video, including the voiceover ([watch it](https://kitfire.ai/#markethive-tour)).
 - **C&M Associates**, a Michigan gymnasium-equipment contractor: an 11-page website with project galleries, a statewide installation map, and Marcus, the website assistant.
 
 ## Pricing
