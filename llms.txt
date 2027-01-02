@@ -11,8 +11,16 @@
 - [Home](https://kitfire.ai/): what KitFire installs, how it works, packages and pricing.
 - [Blog](https://kitfire.ai/blog/): plain-English answers on AI workers, AI search, and done-for-you marketing for small business.
 - [Contractors](https://kitfire.ai/contractors/): AI + marketing for Michigan trades (HVAC, plumbing, electrical, remodeling).
-- [Portfolio](https://kitfire.ai/portfolio.html): example builds and case work.
+- [Done-for-you AI operations](https://kitfire.ai/done-for-you-ai-operations/): what is included and what it costs.
+- [What is an AI manager?](https://kitfire.ai/what-is-an-ai-manager/): the plain-English definition.
+- [AI manager vs. AI employee](https://kitfire.ai/ai-manager-vs-ai-employee/): how the two differ.
+- [How KitFire works](https://kitfire.ai/how-kitfire-works/): setup, oversight, and human approval.
+- [Portfolio](https://kitfire.ai/portfolio.html): MarketHive, C&M Associates, and other builds.
 - [KitFire Panel](https://chromewebstore.google.com/detail/kmhimeimcadinbdhjbafbfkpgnfblljm): the KitFire browser extension on the Chrome Web Store — AI workers for your inbox and browser.
+
+## Selected work
+- **MarketHive** (https://markethive.com/), a social network and marketing platform: KitFire redesigned the public homepage and the interface members use after they sign in, and built the AI inside it, including Smart Mail (email follow-up, with an AI agent that helps write it) and the AI Blog Autopilot (writes and publishes a fresh blog post for a member every week).
+- **C&M Associates**, a Michigan gymnasium-equipment contractor: an 11-page website with project galleries, a statewide installation map, and Marcus, the website assistant.
 
 ## Pricing
 KitFire AI OS, installed for your business. Setup is a one-time charge, separate from the monthly price.
